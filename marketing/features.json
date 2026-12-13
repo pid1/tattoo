@@ -1,0 +1,246 @@
+{
+  "schema": "cygnus-project/1",
+  "project": {
+    "slug": "tattoo",
+    "name": "tattoo",
+    "owner": "pid1",
+    "kind": "Self-hosted service",
+    "tagline": "Your feeds, read for you every evening",
+    "free": true,
+    "intro": "Pick the sites and YouTube channels you care about. Each evening tattoo reads the full article or transcript behind every new item, keeps only what matches your interests, and writes a briefing with each point linked to where it came from.",
+    "status": "early",
+    "status_note": "Every planned feature is built, and the filter is still being tuned. It starts in a mode that shows what it would have left out.",
+    "repo_url": "https://github.com/pid1/tattoo",
+    "license": "Open source, BSD 3-Clause",
+    "license_url": "https://opensource.org/license/bsd-3-clause",
+    "cost": "The software is free. Reading and summarizing use an Anthropic API key, billed by how much your feeds publish. A cap on items per source keeps it in check.",
+    "requirements": [
+      "Docker, on a home server or a NAS",
+      "A private network such as Tailscale: tattoo has no sign-in",
+      "An Anthropic API key",
+      "Optional: a YouTube API key, and Pushover for phone alerts"
+    ]
+  },
+  "updated": "2026-12-07",
+  "facts": [
+    {
+      "icon": "scale",
+      "text": "Open source"
+    },
+    {
+      "icon": "house",
+      "text": "Runs at home"
+    },
+    {
+      "icon": "flask-conical",
+      "text": "Still being tuned"
+    }
+  ],
+  "sections": [
+    {
+      "id": "read",
+      "title": "What it reads"
+    },
+    {
+      "id": "keep",
+      "title": "What it keeps"
+    },
+    {
+      "id": "run",
+      "title": "Running it"
+    }
+  ],
+  "features": [
+    {
+      "id": "briefing",
+      "title": "One briefing a night",
+      "line": "What matters from all your feeds, on one page, with the main point of each item first and the details under it.",
+      "icon": "newspaper",
+      "section": "keep",
+      "size": "headline",
+      "status": "shipped",
+      "exhibit": "page"
+    },
+    {
+      "id": "cited",
+      "title": "Every point has a source",
+      "line": "Each finding links to the paragraph or the moment in the video it came from, so you can check it or keep reading.",
+      "icon": "quote",
+      "section": "keep",
+      "size": "headline",
+      "status": "shipped",
+      "exhibit": "cite"
+    },
+    {
+      "id": "full-text",
+      "title": "Reads the whole thing",
+      "line": "tattoo fetches the full article or transcript. It doesn't judge by the headline.",
+      "icon": "file-text",
+      "section": "read",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "youtube",
+      "title": "YouTube, by transcript",
+      "line": "Follow channels like any other feed. Points link to the timestamp.",
+      "icon": "video",
+      "section": "read",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "criteria",
+      "title": "Your interests, per source",
+      "line": "Write what you care about for each feed in plain words.",
+      "icon": "sliders-horizontal",
+      "section": "keep",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "quiet",
+      "title": "Silent on slow days",
+      "line": "If nothing is worth your time, your phone hears nothing.",
+      "icon": "bell-off",
+      "section": "keep",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "shadow",
+      "title": "See what it left out",
+      "line": "It starts by showing everything, with a reason for each item it would have dropped, so you can tune it first.",
+      "icon": "eye",
+      "section": "keep",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "reprocess",
+      "title": "Change your mind cheaply",
+      "line": "Content is kept, so a new set of criteria can be run again without fetching anything.",
+      "icon": "repeat",
+      "section": "run",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "add",
+      "title": "Paste anything to add it",
+      "line": "Give it a site, a feed or a channel link and it works out the rest, then asks you to confirm.",
+      "icon": "link",
+      "section": "read",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "archive",
+      "title": "A page for every day",
+      "line": "Each briefing is a plain file you can keep.",
+      "icon": "archive",
+      "section": "run",
+      "size": "detail",
+      "status": "shipped"
+    },
+    {
+      "id": "rollback",
+      "title": "Prompts you can roll back",
+      "line": "Every prompt change is saved, and you can return to an earlier one.",
+      "icon": "history",
+      "section": "run",
+      "size": "detail",
+      "status": "shipped"
+    },
+    {
+      "id": "export",
+      "title": "Take your list with you",
+      "line": "Export and import your sources as a text file.",
+      "icon": "download",
+      "section": "run",
+      "size": "detail",
+      "status": "shipped"
+    }
+  ],
+  "exhibits": {
+    "page": {
+      "type": "image",
+      "src": "assets/page.png",
+      "alt": "A tattoo briefing with two sources, each with a main point and linked findings",
+      "caption": "A sample briefing with made-up sources.",
+      "source": "Screenshot in the repo, demo data"
+    },
+    "cite": {
+      "type": "paper",
+      "title": "Rebuilding a hand plane, start to finish",
+      "source": "Sample briefing rendered by tattoo's own template",
+      "caption": "From the sample briefing. In tattoo, each line links to that moment in the video.",
+      "blocks": [
+        {
+          "p": "Flattening the sole matters less than seating the frog square."
+        },
+        {
+          "ul": [
+            "Checks the frog with a feeler gauge, at `04:12`",
+            "Sharpens to 1,000 grit and stops there, at `11:38`"
+          ]
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "title": "Collect",
+      "line": "tattoo checks your feeds and fetches the full text behind each new item."
+    },
+    {
+      "title": "Filter",
+      "line": "Claude scores each one against what you said you care about."
+    },
+    {
+      "title": "Extract",
+      "line": "What passes is cut down to its main point and cited findings."
+    },
+    {
+      "title": "Deliver",
+      "line": "The page is written, and a digest goes to your phone if there's something in it."
+    }
+  ],
+  "install": {
+    "heading": "Run it at home",
+    "intro": "One container and two folders. Add your sources and keys on the settings page.",
+    "button": "Run it at home",
+    "nav": "Run it",
+    "commands": [
+      {
+        "label": "Docker",
+        "code": "docker run -d --name tattoo --restart unless-stopped \\\n  -p 6868:8000 \\\n  -v ./data:/data \\\n  -v ./dist:/dist \\\n  --env-file .env \\\n  ghcr.io/pid1/tattoo:latest"
+      },
+      {
+        "label": "Then open",
+        "code": "http://localhost:6868/settings"
+      }
+    ],
+    "after": "Put your Anthropic key in .env, or on the settings page.",
+    "docs_url": "https://github.com/pid1/tattoo#readme",
+    "docs_label": "Read the docs"
+  },
+  "limits": [
+    {
+      "title": "Private network only",
+      "line": "There's no sign-in and no HTTPS. Don't expose it to the internet."
+    },
+    {
+      "title": "The filter is still learning",
+      "line": "Leave it in the mode that shows rejected items until you agree with its choices."
+    },
+    {
+      "title": "Some pages can't be read",
+      "line": "Paywalls and missing transcripts fall back to the summary, or are marked unavailable."
+    }
+  ],
+  "assets": {
+    "mark": "assets/mark.svg",
+    "hero": "assets/hero.svg"
+  }
+}

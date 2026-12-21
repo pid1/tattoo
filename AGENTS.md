@@ -56,13 +56,18 @@ Without devenv: `uv sync`, then `PYTHONPATH=src uv run pytest` etc. Never bare `
 ### Build and test
 - `uv sync --locked`, then `uv run pytest` (173 passed), `uv run ruff check .` and `uv run ruff format --check .`. These match the `check` devenv script and the steps in `.github/workflows/tests.yml`.
 - To run the app, `docker build -t tattoo .`, then `docker run --network none tattoo` and request routes inside the container. `/settings` and `/api/settings` answer 200. `/` redirects to `/dashboard/`, which answers 404 until the first briefing renders. A fresh database has no sources, so the scheduler fetches nothing.
-- Set `https://devenv.cachix.org` as a trusted substituter in `/etc/nix/nix.conf` before you install devenv. With it, `nix profile add github:cachix/devenv/v2.4.0` fetched devenv from the cache in about 2 minutes on 2026-12-06, under Nix 2.36.0.
+- Set `https://devenv.cachix.org` as a trusted substituter in `/etc/nix/nix.conf` after you install Nix and before you install devenv, then restart nix-daemon. The Nix 2.36.0 multi-user installer overwrites an existing `/etc/nix/nix.conf`. With the substituter, `nix profile add github:cachix/devenv/v2.4.0` fetched devenv from the cache in about 1 minute on 2026-12-13, under Nix 2.36.0.
 - `devenv shell` writes an untracked `.pre-commit-config.yaml` at the repo root and a prek `pre-commit` hook in the clone's `.git/hooks`. Delete both before committing, or `git commit` fails because the config file is missing.
+- The devenv shell sets `UV_PYTHON_DOWNLOADS=never`, so `uv sync` there fails with "No interpreter found" when `.python-version` names a Python patch that the locked nixpkgs does not ship.
 
 ### Toolchain
 - uv with a committed `uv.lock`. `pyproject.toml` sets the uv cooldown, `[tool.uv] exclude-newer = "7 days"`. Sadr puts its per-package caps in `[tool.uv.exclude-newer-package]`, and the table is absent while there are no caps.
-- Python 3.15.2 in `.python-version` and the Dockerfile, and `>=3.15` in `pyproject.toml`. `devenv.nix` takes `pkgs.python315` from nixpkgs-unstable, which is 3.15.2 at the channel releases e126e9e (2026-11-15) and 9de57dd (2026-11-29).
+- Python 3.15.2 in `.python-version` and `>=3.15` in `pyproject.toml`. `devenv.nix` takes `pkgs.python315` from nixpkgs-unstable, which is still 3.15.2 at the channel releases 5845f98 (2026-12-12) and 1e69be9 (2026-12-17). So upkeep PR #35 holds `.python-version` at 3.15.2 with a `# sadr: hold` comment and moves the Dockerfile to python:3.15.3-slim. uv skips `#` comment lines in `.python-version`.
 - The repo commits `devenv.lock`, which pins the devenv inputs `nixpkgs`, `devenv` and `git-hooks`. Move each one only to a commit or channel release at least 7 days old.
+- `devenv update NAME` moves one devenv.lock input to its newest commit. To move nixpkgs to a nixpkgs-unstable channel release at least 7 days old, edit devenv.lock by hand. Take the rev from `https://releases.nixos.org/nixpkgs/<release>/git-revision`. Take its `narHash` and `lastModified` from `nix flake prefetch github:NixOS/nixpkgs/<rev> --json`.
 
 ### Deploys outside CI
 - The Dockerfile installs with `uv sync --no-dev --frozen`, so production installs come from `uv.lock`. `.github/workflows/container.yml` builds the image.
+
+### Security notes
+- feedparser parses untrusted feeds with `xml.sax.expatreader.ExpatParser`. In the python:*-slim image, pyexpat links CPython's bundled libexpat, not a system one. So a CPython release that updates its bundled libexpat is a security fix for this app.

@@ -1,1 +1,2 @@
+# sadr: hold at 3.15.2, devenv takes python315 from nixpkgs-unstable, still 3.15.2 (3.15.3 is in staging: https://github.com/NixOS/nixpkgs/pull/599539)
 3.15.2

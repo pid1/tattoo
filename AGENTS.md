@@ -62,7 +62,7 @@ Without devenv: `uv sync`, then `PYTHONPATH=src uv run pytest` etc. Never bare `
 
 ### Toolchain
 - uv with a committed `uv.lock`. `pyproject.toml` sets the uv cooldown, `[tool.uv] exclude-newer = "7 days"`. Sadr puts its per-package caps in `[tool.uv.exclude-newer-package]`, and the table is absent while there are no caps.
-- Python 3.15.2 in `.python-version` and `>=3.15` in `pyproject.toml`. `devenv.nix` takes `pkgs.python315` from nixpkgs-unstable, which is still 3.15.2 at the channel releases 5845f98 (2026-12-12) and 1e69be9 (2026-12-17). So upkeep PR #35 holds `.python-version` at 3.15.2 with a `# sadr: hold` comment and moves the Dockerfile to python:3.15.3-slim. uv skips `#` comment lines in `.python-version`.
+- Python 3.15.2 in `.python-version` and `>=3.15` in `pyproject.toml`. `devenv.nix` takes `pkgs.python315` from nixpkgs-unstable, and the first channel release that ships 3.15.3 is c6886d4 (2026-12-25). So `.python-version` holds at 3.15.2 with a `# sadr: hold` comment until c6886d4 clears the cooldown at 2027-01-01T07:01Z, and the Dockerfile uses python:3.15.3-slim. uv skips `#` comment lines in `.python-version`.
 - The repo commits `devenv.lock`, which pins the devenv inputs `nixpkgs`, `devenv` and `git-hooks`. Move each one only to a commit or channel release at least 7 days old.
 - `devenv update NAME` moves one devenv.lock input to its newest commit. To move nixpkgs to a nixpkgs-unstable channel release at least 7 days old, edit devenv.lock by hand. Take the rev from `https://releases.nixos.org/nixpkgs/<release>/git-revision`. Take its `narHash` and `lastModified` from `nix flake prefetch github:NixOS/nixpkgs/<rev> --json`.
 
